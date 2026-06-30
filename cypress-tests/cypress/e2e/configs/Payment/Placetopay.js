@@ -74,7 +74,6 @@ export const connectorDetails = {
         },
         currency: "USD",
         customer_acceptance: null,
-        setup_future_usage: "on_session",
       },
       Response: {
         status: 200,
@@ -91,7 +90,6 @@ export const connectorDetails = {
         },
         currency: "USD",
         customer_acceptance: null,
-        setup_future_usage: "on_session",
       },
       Response: {
         status: 200,
@@ -108,7 +106,6 @@ export const connectorDetails = {
         },
         currency: "USD",
         customer_acceptance: null,
-        setup_future_usage: "on_session",
       },
       Response: {
         status: 200,
@@ -125,7 +122,6 @@ export const connectorDetails = {
         },
         currency: "USD",
         customer_acceptance: null,
-        setup_future_usage: "on_session",
       },
       Response: {
         status: 200,
