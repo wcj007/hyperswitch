@@ -46,12 +46,9 @@ export const connectorDetails = {
         setup_future_usage: "on_session",
       },
       Response: {
-        status: 400,
+        status: 200,
         body: {
-          error: {
-            type: "invalid_request",
-            message: "No eligible connector was found for the current payment method configuration",
-          },
+          status: "requires_payment_method",
         },
       },
     },
@@ -59,6 +56,23 @@ export const connectorDetails = {
       Request: {
         currency: "USD",
         shipping_cost: 50,
+      },
+      Response: {
+        status: 200,
+        body: {
+          status: "requires_payment_method",
+          shipping_cost: 50,
+          amount: 6000,
+        },
+      },
+    },
+    PaymentConfirmWithShippingCost: {
+      Request: {
+        payment_method: "card",
+        payment_method_data: {
+          card: successfulNo3DSCardDetails,
+        },
+        customer_acceptance: null,
       },
       Response: {
         status: 400,
