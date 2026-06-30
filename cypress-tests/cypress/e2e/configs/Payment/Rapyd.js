@@ -161,10 +161,10 @@ export const connectorDetails = {
       Response: {
         status: 200,
         body: {
-          status: "partially_captured",
+          status: "succeeded",
           amount: 6000,
-          amount_capturable: 4000,
-          amount_received: 2000,
+          amount_capturable: 0,
+          amount_received: 6000,
         },
       },
     },
@@ -177,18 +177,14 @@ export const connectorDetails = {
         },
       },
     }),
-    // Rapyd refund limitation: Refunds return errors from the connector.
-    // Config expects error response so defaultErrorHandler passes the assertion.
-    // should_continue_further returns false (error in Response.body) to skip
-    // subsequent steps (Sync Refund, List Refunds).
     Refund: {
       Request: {
         amount: 6000,
       },
       Response: {
-        status: 400,
+        status: 200,
         body: {
-          error: {},
+          status: "succeeded",
         },
       },
     },
@@ -197,9 +193,9 @@ export const connectorDetails = {
         amount: 2000,
       },
       Response: {
-        status: 400,
+        status: 200,
         body: {
-          error: {},
+          status: "succeeded",
         },
       },
     },
@@ -208,9 +204,9 @@ export const connectorDetails = {
         amount: 6000,
       },
       Response: {
-        status: 400,
+        status: 200,
         body: {
-          error: {},
+          status: "succeeded",
         },
       },
     },
@@ -219,17 +215,17 @@ export const connectorDetails = {
         amount: 2000,
       },
       Response: {
-        status: 400,
+        status: 200,
         body: {
-          error: {},
+          status: "succeeded",
         },
       },
     },
     SyncRefund: {
       Response: {
-        status: 400,
+        status: 200,
         body: {
-          error: {},
+          status: "succeeded",
         },
       },
     },
