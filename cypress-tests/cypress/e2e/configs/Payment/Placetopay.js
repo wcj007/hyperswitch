@@ -46,9 +46,12 @@ export const connectorDetails = {
         setup_future_usage: "on_session",
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "requires_payment_method",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -58,11 +61,12 @@ export const connectorDetails = {
         shipping_cost: 50,
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "requires_payment_method",
-          shipping_cost: 50,
-          amount: 6000,
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -74,11 +78,15 @@ export const connectorDetails = {
         },
         currency: "USD",
         customer_acceptance: null,
+        setup_future_usage: "on_session",
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "requires_customer_action",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -90,11 +98,15 @@ export const connectorDetails = {
         },
         currency: "USD",
         customer_acceptance: null,
+        setup_future_usage: "on_session",
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "requires_customer_action",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -106,11 +118,15 @@ export const connectorDetails = {
         },
         currency: "USD",
         customer_acceptance: null,
+        setup_future_usage: "on_session",
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "requires_capture",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -122,11 +138,15 @@ export const connectorDetails = {
         },
         currency: "USD",
         customer_acceptance: null,
+        setup_future_usage: "on_session",
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "succeeded",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -135,9 +155,12 @@ export const connectorDetails = {
         amount_to_capture: 6000,
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "succeeded",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -146,9 +169,12 @@ export const connectorDetails = {
         amount_to_capture: 2000,
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "partially_captured",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -169,9 +195,12 @@ export const connectorDetails = {
         amount: 6000,
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "succeeded",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -180,9 +209,12 @@ export const connectorDetails = {
         amount: 2000,
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "succeeded",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -191,9 +223,12 @@ export const connectorDetails = {
         amount: 6000,
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "succeeded",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
@@ -202,17 +237,23 @@ export const connectorDetails = {
         amount: 2000,
       },
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "succeeded",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
     SyncRefund: {
       Response: {
-        status: 200,
+        status: 400,
         body: {
-          status: "succeeded",
+          error: {
+            type: "invalid_request",
+            message: "No eligible connector was found for the current payment method configuration",
+          },
         },
       },
     },
