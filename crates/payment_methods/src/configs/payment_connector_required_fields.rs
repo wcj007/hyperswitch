@@ -903,19 +903,20 @@ impl RequiredField {
                 },
             ),
             Self::PixKey => (
-                "payment_method_data.bank_transfer.pix.pix_key".to_string(),
+                "payment_method_data.bank_transfer.pix_qr.pix_key".to_string(),
                 RequiredFieldInfo {
-                    required_field: "payment_method_data.bank_transfer.pix.pix_key".to_string(),
+                    required_field: "payment_method_data.bank_transfer.pix_qr.pix_key".to_string(),
                     display_name: "pix_key".to_string(),
                     field_type: FieldType::UserPixKey,
                     value: None,
                 },
             ),
             Self::PixSourceBankAccountId => (
-                "payment_method_data.bank_transfer.pix.source_bank_account_id".to_string(),
+                "payment_method_data.bank_transfer.pix_qr.source_bank_account_id".to_string(),
                 RequiredFieldInfo {
-                    required_field: "payment_method_data.bank_transfer.pix.source_bank_account_id"
-                        .to_string(),
+                    required_field:
+                        "payment_method_data.bank_transfer.pix_qr.source_bank_account_id"
+                            .to_string(),
                     display_name: "source_bank_account_id".to_string(),
                     field_type: FieldType::UserSourceBankAccountId,
                     value: None,
@@ -1851,10 +1852,27 @@ fn get_bank_redirect_required_fields(
         ),
         (
             enums::PaymentMethodType::OpenBanking,
-            connectors(vec![(
-                Connector::Volt,
-                fields(vec![], billing_name(), vec![]),
-            )]),
+            connectors(vec![
+                (Connector::Volt, fields(vec![], billing_name(), vec![])),
+                (
+                    Connector::Truelayer,
+                    fields(
+                        vec![],
+                        vec![
+                            RequiredField::Email,
+                            RequiredField::BillingFirstName(
+                                "billing_first_name",
+                                FieldType::UserBillingName,
+                            ),
+                            RequiredField::BillingLastName(
+                                "billing_last_name",
+                                FieldType::UserBillingName,
+                            ),
+                        ],
+                        vec![],
+                    ),
+                ),
+            ]),
         ),
         (
             enums::PaymentMethodType::Trustly,
@@ -1875,6 +1893,25 @@ fn get_bank_redirect_required_fields(
                         ]),
                         common: HashMap::new(),
                     },
+                ),
+                (
+                    Connector::Trustly,
+                    fields(
+                        vec![],
+                        vec![
+                            RequiredField::BillingAddressCountries(vec!["ALL"]),
+                            RequiredField::Email,
+                            RequiredField::BillingFirstName(
+                                "billing_first_name",
+                                FieldType::UserBillingName,
+                            ),
+                            RequiredField::BillingLastName(
+                                "billing_last_name",
+                                FieldType::UserBillingName,
+                            ),
+                        ],
+                        vec![],
+                    ),
                 ),
             ]),
         ),
@@ -3753,7 +3790,7 @@ fn get_bank_debit_required_fields() -> HashMap<enums::PaymentMethodType, Connect
         (
             enums::PaymentMethodType::EftDebitOrder,
             connectors(vec![(
-                Connector::Sanlam,
+                Connector::AbsaSanlam,
                 RequiredFieldFinal {
                     mandate: HashMap::new(),
                     non_mandate: HashMap::new(),
