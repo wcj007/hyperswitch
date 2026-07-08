@@ -75,6 +75,16 @@ export function validateEnv(baseUrl, keyIdType) {
   return prefix;
 }
 
+export function isLocalhost(baseUrl) {
+  if (!baseUrl) {
+    return false;
+  }
+
+  return ["localhost", "127.0.0.1", "host.docker.internal", "::1"].some(
+    (host) => baseUrl.includes(host)
+  );
+}
+
 /**
  * Generates a random email address for testing purposes.
  * @returns {string} A randomly generated email address (e.g., "alex.smith123@example.com").
@@ -340,14 +350,4 @@ export const isCI = () => {
  */
 export const getTimeoutMultiplier = () => {
   return isCI() ? 1.5 : 1;
-};
-
-/**
- * Detects if running against localhost environment
- * @param {string} baseUrl - The base URL to check
- * @returns {boolean} True if running against localhost, false otherwise
- */
-export const isLocalhost = (baseUrl) => {
-  if (!baseUrl) return false;
-  return baseUrl.includes("localhost") || baseUrl.includes("127.0.0.1");
 };
