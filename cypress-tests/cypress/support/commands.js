@@ -1191,7 +1191,9 @@ Cypress.Commands.add("apiKeyListCall", (globalState) => {
           base_url.includes("localhost") ||
           base_url.includes("host.docker.internal")
         ) {
-          expect(response.body[key]).to.have.property("key_id").include("dev_")
+          expect(response.body[key])
+            .to.have.property("key_id")
+            .and.match(/^(dev_|snd_)/)
             .and.not.empty;
         }
         expect(response.body[key].merchant_id).to.equal(merchant_id);
