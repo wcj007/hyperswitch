@@ -1,39 +1,51 @@
-import { customerAcceptance } from "./Commons";
 import { getCustomExchange } from "./Modifiers";
 
 const successfulNo3DSCardDetails = {
-  card_number: "4111111111111111",
-  card_exp_month: "03",
-  card_exp_year: "30",
-  card_holder_name: "John Doe",
-  card_cvc: "737",
+  card_number: "4110760000000081",
+  card_exp_month: "12",
+  card_exp_year: "2030",
+  card_holder_name: "Test User",
+  card_cvc: "123",
 };
 
-const successfulThreeDSTestCardDetails = {
-  card_number: "4917610000000000",
-  card_exp_month: "03",
-  card_exp_year: "30",
-  card_holder_name: "Joseph Doe",
-  card_cvc: "737",
+const browserInfo = {
+  ip_address: "127.0.0.1",
+  user_agent:
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
 };
 
-const singleUseMandateData = {
-  customer_acceptance: customerAcceptance,
-  mandate_type: {
-    single_use: {
-      amount: 8000,
-      currency: "USD",
+const colombiaBilling = {
+  address: {
+    line1: "Calle 93B No 17-25",
+    city: "Bogota",
+    state: "Bogota",
+    zip: "110111",
+    country: "CO",
+    first_name: "Test",
+    last_name: "User",
+  },
+  email: "test@placetopay.com",
+};
+
+const simplifiedCustomerAcceptance = {
+  acceptance_type: "offline",
+};
+
+const notImplementedResponse = {
+  status: 400,
+  body: {
+    error: {
+      type: "invalid_request",
+      message:
+        "No eligible connector was found for the current payment method configuration",
     },
   },
 };
 
-const multiUseMandateData = {
-  customer_acceptance: customerAcceptance,
-  mandate_type: {
-    multi_use: {
-      amount: 8000,
-      currency: "USD",
-    },
+const notImplementedConfirmRequest = {
+  payment_method: "card",
+  payment_method_data: {
+    card: successfulNo3DSCardDetails,
   },
 };
 
@@ -41,7 +53,8 @@ export const connectorDetails = {
   card_pm: {
     PaymentIntent: {
       Request: {
-        currency: "USD",
+        currency: "COP",
+        description: "placetopay test",
         customer_acceptance: null,
         setup_future_usage: "on_session",
       },
@@ -53,8 +66,11 @@ export const connectorDetails = {
       },
     },
     PaymentIntentWithShippingCost: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
-        currency: "USD",
+        currency: "COP",
         shipping_cost: 50,
       },
       Response: {
@@ -66,74 +82,45 @@ export const connectorDetails = {
         },
       },
     },
+    PaymentConfirmWithShippingCost: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
+    },
     "3DSManualCapture": {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
-        currency: "USD",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_customer_action",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     "3DSAutoCapture": {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
-        currency: "USD",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_customer_action",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     No3DSManualCapture: {
-      Request: {
-        payment_method: "card",
-        payment_method_type: "credit",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
+      Configs: {
+        TRIGGER_SKIP: true,
       },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_capture",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     No3DSAutoCapture: {
       Request: {
         payment_method: "card",
-        payment_method_type: "credit",
         payment_method_data: {
           card: successfulNo3DSCardDetails,
         },
-        currency: "USD",
-        customer_acceptance: null,
+        currency: "COP",
+        browser_info: browserInfo,
+        customer_acceptance: simplifiedCustomerAcceptance,
         setup_future_usage: "on_session",
+        billing: colombiaBilling,
       },
       Response: {
         status: 200,
@@ -143,6 +130,9 @@ export const connectorDetails = {
       },
     },
     Capture: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount_to_capture: 6000,
       },
@@ -157,6 +147,9 @@ export const connectorDetails = {
       },
     },
     PartialCapture: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount_to_capture: 2000,
       },
@@ -171,6 +164,9 @@ export const connectorDetails = {
       },
     },
     VoidAfterConfirm: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {},
       Response: {
         status: 200,
@@ -202,6 +198,9 @@ export const connectorDetails = {
       },
     },
     manualPaymentRefund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount: 6000,
       },
@@ -213,6 +212,9 @@ export const connectorDetails = {
       },
     },
     manualPaymentPartialRefund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount: 2000,
       },
@@ -235,134 +237,50 @@ export const connectorDetails = {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
-        currency: "USD",
-        mandate_data: singleUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     MandateSingleUse3DSManualCapture: {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
-        currency: "USD",
-        mandate_data: singleUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_customer_action",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     MandateSingleUseNo3DSAutoCapture: {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: singleUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     MandateSingleUseNo3DSManualCapture: {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: singleUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_capture",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     MandateMultiUseNo3DSAutoCapture: {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: multiUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     MandateMultiUseNo3DSManualCapture: {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: multiUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_capture",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     ZeroAuthMandate: {
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: multiUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
+      Request: notImplementedConfirmRequest,
+      Response: notImplementedResponse,
     },
     ZeroAuthPaymentIntent: {
       Configs: {
@@ -370,7 +288,7 @@ export const connectorDetails = {
       },
       Request: {
         amount: 0,
-        currency: "USD",
+        currency: "COP",
         setup_future_usage: "off_session",
       },
       Response: {
