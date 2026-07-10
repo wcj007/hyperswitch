@@ -59,7 +59,6 @@ import { connectorDetails as nuveiConnectorDetails } from "./Nuvei.js";
 import { connectorDetails as payboxConnectorDetails } from "./Paybox.js";
 import { connectorDetails as payjustnowConnectorDetails } from "./Payjustnow.js";
 import { connectorDetails as payloadConnectorDetails } from "./Payload.js";
-import { connectorDetails as placetopayConnectorDetails } from "./Placetopay.js";
 import { connectorDetails as paypalConnectorDetails } from "./Paypal.js";
 import { connectorDetails as paystackConnectorDetails } from "./Paystack.js";
 import { connectorDetails as prophetpayConnectorDetails } from "./Prophetpay.js";
@@ -148,7 +147,6 @@ const connectorDetails = {
   paystack: paystackConnectorDetails,
   payu: payuConnectorDetails,
   peachpayments: peachpaymentsConnectorDetails,
-  placetopay: placetopayConnectorDetails,
   powertranz: powertranzConnectorDetails,
   prophetpay: prophetpayConnectorDetails,
   rapyd: rapydConnectorDetails,
