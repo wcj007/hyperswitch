@@ -63,6 +63,7 @@ import { connectorDetails as paypalConnectorDetails } from "./Paypal.js";
 import { connectorDetails as paystackConnectorDetails } from "./Paystack.js";
 import { connectorDetails as prophetpayConnectorDetails } from "./Prophetpay.js";
 import { connectorDetails as paysafeConnectorDetails } from "./Paysafe.js";
+import { connectorDetails as placetopayConnectorDetails } from "./Placetopay.js";
 import { connectorDetails as payuConnectorDetails } from "./Payu.js";
 import { connectorDetails as peachpaymentsConnectorDetails } from "./Peachpayments.js";
 import { connectorDetails as powertranzConnectorDetails } from "./PowerTranz.js";
@@ -145,6 +146,7 @@ const connectorDetails = {
   paypal: paypalConnectorDetails,
   paysafe: paysafeConnectorDetails,
   paystack: paystackConnectorDetails,
+  placetopay: placetopayConnectorDetails,
   payu: payuConnectorDetails,
   peachpayments: peachpaymentsConnectorDetails,
   powertranz: powertranzConnectorDetails,
