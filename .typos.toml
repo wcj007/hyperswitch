@@ -99,6 +99,7 @@ Corse-du-Sud = "Corse-du-Sud" # Is a state in France
 Haute-Corse = "Haute-Corse" # Is a state in France
 Fram = "Fram" # Is a state in Slovenia
 typ = "typ" # Token.io JWT header required parameter
+fo = "fo" # Variable name in gateway.rs (forward object)
 
 
 [default.extend-words]
@@ -118,6 +119,7 @@ requestor = "requestor" #Used in external 3ds flows
 substituters = "substituters" # Present in `flake.nix`
 unsuccess = "unsuccess" # Used in cryptopay request
 automatico = "automatico" # Pix Automático (Portuguese for Automatic) - payment method name
+iof = "iof" # Brazilian Financial Operations Tax (Imposto sobre Operações Financeiras)
 
 [files]
 extend-exclude = [
