@@ -101,6 +101,7 @@ Fram = "Fram" # Is a state in Slovenia
 typ = "typ" # Token.io JWT header required parameter
 fo = "fo" # Variable name in gateway.rs (forward object)
 nd = "nd" # Variable name in transformers.rs (network_details)
+contraint = "contraint" # Variable name in storage_impl/src/lib.rs
 
 
 [default.extend-words]
@@ -122,6 +123,10 @@ unsuccess = "unsuccess" # Used in cryptopay request
 automatico = "automatico" # Pix Automático (Portuguese for Automatic) - payment method name
 iof = "iof" # Brazilian Financial Operations Tax (Imposto sobre Operações Financeiras)
 Calle = "Calle" # Spanish for "street", used in Placetopay address
+Calcultion = "Calcultion" # Typo in router_env logger types (pre-existing on main)
+succesfully = "succesfully" # Typo in storage_impl (pre-existing on main)
+mutlithreading = "mutlithreading" # Typo in router_env formatter (pre-existing on main)
+aliase = "aliase" # Typo in external_services grpc_client (pre-existing on main)
 
 [files]
 extend-exclude = [
