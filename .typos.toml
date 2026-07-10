@@ -100,6 +100,7 @@ Haute-Corse = "Haute-Corse" # Is a state in France
 Fram = "Fram" # Is a state in Slovenia
 typ = "typ" # Token.io JWT header required parameter
 fo = "fo" # Variable name in gateway.rs (forward object)
+nd = "nd" # Variable name in transformers.rs (network_details)
 
 
 [default.extend-words]
@@ -120,6 +121,7 @@ substituters = "substituters" # Present in `flake.nix`
 unsuccess = "unsuccess" # Used in cryptopay request
 automatico = "automatico" # Pix Automático (Portuguese for Automatic) - payment method name
 iof = "iof" # Brazilian Financial Operations Tax (Imposto sobre Operações Financeiras)
+Calle = "Calle" # Spanish for "street", used in Placetopay address
 
 [files]
 extend-exclude = [
