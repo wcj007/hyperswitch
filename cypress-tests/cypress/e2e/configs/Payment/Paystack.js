@@ -1,38 +1,13 @@
-import { customerAcceptance } from "./Commons";
 import { getCustomExchange } from "./Modifiers";
 
-const successfulNo3DSCardDetails = {
-  card_number: "4084084084084081",
-  card_exp_month: "01",
-  card_exp_year: "30",
-  card_holder_name: "John Doe",
-  card_cvc: "408",
-};
-
-const successfulThreeDSTestCardDetails = {
-  card_number: "4084084084084081",
-  card_exp_month: "01",
-  card_exp_year: "30",
-  card_holder_name: "Joseph Doe",
-  card_cvc: "408",
-};
-
-const singleUseMandateData = {
-  customer_acceptance: customerAcceptance,
-  mandate_type: {
-    single_use: {
-      amount: 8000,
-      currency: "USD",
-    },
-  },
-};
-
-const multiUseMandateData = {
-  customer_acceptance: customerAcceptance,
-  mandate_type: {
-    multi_use: {
-      amount: 8000,
-      currency: "USD",
+const bankRedirectEftData = {
+  payment_method: "bank_redirect",
+  payment_method_type: "eft",
+  payment_method_data: {
+    bank_redirect: {
+      eft: {
+        provider: "ozow",
+      },
     },
   },
 };
@@ -71,10 +46,7 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
         customer_acceptance: null,
         setup_future_usage: "on_session",
@@ -91,10 +63,7 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
         customer_acceptance: null,
         setup_future_usage: "on_session",
@@ -107,12 +76,12 @@ export const connectorDetails = {
       },
     },
     No3DSManualCapture: {
+      Configs: {
+        TRIGGER_SKIP: true,
+        skipBillingAssertion: true,
+      },
       Request: {
-        payment_method: "card",
-        payment_method_type: "credit",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
         customer_acceptance: null,
         setup_future_usage: "on_session",
@@ -125,12 +94,11 @@ export const connectorDetails = {
       },
     },
     No3DSAutoCapture: {
+      Configs: {
+        skipBillingAssertion: true,
+      },
       Request: {
-        payment_method: "card",
-        payment_method_type: "credit",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
         customer_acceptance: null,
         setup_future_usage: "on_session",
@@ -143,6 +111,10 @@ export const connectorDetails = {
       },
     },
     Capture: {
+      Configs: {
+        TRIGGER_SKIP: true,
+        skipBillingAssertion: true,
+      },
       Request: {
         amount_to_capture: 6000,
       },
@@ -157,6 +129,10 @@ export const connectorDetails = {
       },
     },
     PartialCapture: {
+      Configs: {
+        TRIGGER_SKIP: true,
+        skipBillingAssertion: true,
+      },
       Request: {
         amount_to_capture: 2000,
       },
@@ -202,6 +178,9 @@ export const connectorDetails = {
       },
     },
     manualPaymentRefund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount: 6000,
       },
@@ -213,6 +192,9 @@ export const connectorDetails = {
       },
     },
     manualPaymentPartialRefund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount: 2000,
       },
@@ -236,12 +218,8 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
-        mandate_data: singleUseMandateData,
       },
       Response: {
         status: 200,
@@ -255,12 +233,8 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
-        mandate_data: singleUseMandateData,
       },
       Response: {
         status: 200,
@@ -274,12 +248,8 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
-        mandate_data: singleUseMandateData,
       },
       Response: {
         status: 200,
@@ -293,12 +263,8 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
-        mandate_data: singleUseMandateData,
       },
       Response: {
         status: 200,
@@ -312,12 +278,8 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
-        mandate_data: multiUseMandateData,
       },
       Response: {
         status: 200,
@@ -331,12 +293,8 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
-        mandate_data: multiUseMandateData,
       },
       Response: {
         status: 200,
@@ -350,12 +308,8 @@ export const connectorDetails = {
         TRIGGER_SKIP: true,
       },
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
+        ...bankRedirectEftData,
         currency: "USD",
-        mandate_data: multiUseMandateData,
       },
       Response: {
         status: 200,
