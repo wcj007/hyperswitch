@@ -1,266 +1,30 @@
-import { customerAcceptance } from "./Commons";
 import { getCustomExchange } from "./Modifiers";
 
-const successfulNo3DSCardDetails = {
-  card_number: "4111111111111111",
-  card_exp_month: "03",
-  card_exp_year: "30",
-  card_holder_name: "John Doe",
-  card_cvc: "737",
-};
-
-const successfulThreeDSTestCardDetails = {
-  card_number: "4917610000000000",
-  card_exp_month: "03",
-  card_exp_year: "30",
-  card_holder_name: "Joseph Doe",
-  card_cvc: "737",
-};
-
-const singleUseMandateData = {
-  customer_acceptance: customerAcceptance,
-  mandate_type: {
-    single_use: {
-      amount: 8000,
-      currency: "USD",
-    },
-  },
-};
-
-const multiUseMandateData = {
-  customer_acceptance: customerAcceptance,
-  mandate_type: {
-    multi_use: {
-      amount: 8000,
-      currency: "USD",
-    },
-  },
-};
-
 export const connectorDetails = {
-  card_pm: {
-    PaymentIntent: {
+  card_redirect_pm: {
+    PaymentIntent: getCustomExchange({
       Request: {
         currency: "USD",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
       },
       Response: {
         status: 200,
         body: {
           status: "requires_payment_method",
-        },
-      },
-    },
-    PaymentIntentWithShippingCost: {
-      Request: {
-        currency: "USD",
-        shipping_cost: 50,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_payment_method",
-          shipping_cost: 50,
-          amount: 6000,
-        },
-      },
-    },
-    "3DSManualCapture": {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
-        currency: "USD",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_customer_action",
-        },
-      },
-    },
-    "3DSAutoCapture": {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
-        currency: "USD",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_customer_action",
-        },
-      },
-    },
-    No3DSManualCapture: {
-      Request: {
-        payment_method: "card",
-        payment_method_type: "debit",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_capture",
-        },
-      },
-    },
-    No3DSAutoCapture: {
-      Request: {
-        payment_method: "card",
-        payment_method_type: "debit",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    Capture: {
-      Request: {
-        amount_to_capture: 6000,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-          amount: 6000,
-          amount_capturable: 0,
-          amount_received: 6000,
-        },
-      },
-    },
-    PartialCapture: {
-      Request: {
-        amount_to_capture: 2000,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "partially_captured",
-          amount: 6000,
-          amount_capturable: 0,
-          amount_received: 2000,
-        },
-      },
-    },
-    VoidAfterConfirm: getCustomExchange({
-      Request: {},
-      Response: {
-        status: 200,
-        body: {
-          status: "cancelled",
         },
       },
     }),
-    Refund: {
+    CardRedirect: getCustomExchange({
       Request: {
-        amount: 6000,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    PartialRefund: {
-      Request: {
-        amount: 2000,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    manualPaymentRefund: {
-      Request: {
-        amount: 6000,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    manualPaymentPartialRefund: {
-      Request: {
-        amount: 2000,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    SyncRefund: {
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    MandateSingleUse3DSAutoCapture: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
-      Request: {
-        payment_method: "card",
+        payment_method: "card_redirect",
+        payment_method_type: "card_redirect",
         payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
+          card_redirect: {
+            card_redirect: {},
+          },
         },
         currency: "USD",
-        mandate_data: singleUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    MandateSingleUse3DSManualCapture: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulThreeDSTestCardDetails,
-        },
-        currency: "USD",
-        mandate_data: singleUseMandateData,
+        customer_acceptance: null,
+        setup_future_usage: "on_session",
       },
       Response: {
         status: 200,
@@ -268,18 +32,10 @@ export const connectorDetails = {
           status: "requires_customer_action",
         },
       },
-    },
-    MandateSingleUseNo3DSAutoCapture: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
+    }),
+    Refund: getCustomExchange({
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: singleUseMandateData,
+        amount: 6000,
       },
       Response: {
         status: 200,
@@ -287,37 +43,10 @@ export const connectorDetails = {
           status: "succeeded",
         },
       },
-    },
-    MandateSingleUseNo3DSManualCapture: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
+    }),
+    PartialRefund: getCustomExchange({
       Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: singleUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_capture",
-        },
-      },
-    },
-    MandateMultiUseNo3DSAutoCapture: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: multiUseMandateData,
+        amount: 2000,
       },
       Response: {
         status: 200,
@@ -325,60 +54,80 @@ export const connectorDetails = {
           status: "succeeded",
         },
       },
-    },
-    MandateMultiUseNo3DSManualCapture: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: multiUseMandateData,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_capture",
-        },
-      },
-    },
-    ZeroAuthMandate: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
-      Request: {
-        payment_method: "card",
-        payment_method_data: {
-          card: successfulNo3DSCardDetails,
-        },
-        currency: "USD",
-        mandate_data: multiUseMandateData,
-      },
+    }),
+    SyncRefund: getCustomExchange({
       Response: {
         status: 200,
         body: {
           status: "succeeded",
         },
       },
-    },
-    ZeroAuthPaymentIntent: {
+    }),
+    "3DSAutoCapture": getCustomExchange({
       Configs: {
         TRIGGER_SKIP: true,
       },
-      Request: {
-        amount: 0,
-        currency: "USD",
-        setup_future_usage: "off_session",
+      Request: {},
+    }),
+    "3DSManualCapture": getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
       },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_payment_method",
-        },
+      Request: {},
+    }),
+    No3DSManualCapture: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
       },
-    },
+      Request: {},
+    }),
+    MandateSingleUse3DSAutoCapture: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {},
+    }),
+    MandateSingleUse3DSManualCapture: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {},
+    }),
+    MandateSingleUseNo3DSAutoCapture: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {},
+    }),
+    MandateSingleUseNo3DSManualCapture: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {},
+    }),
+    MandateMultiUseNo3DSAutoCapture: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {},
+    }),
+    MandateMultiUseNo3DSManualCapture: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {},
+    }),
+    ZeroAuthMandate: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {},
+    }),
+    ZeroAuthPaymentIntent: getCustomExchange({
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {},
+    }),
   },
 };
