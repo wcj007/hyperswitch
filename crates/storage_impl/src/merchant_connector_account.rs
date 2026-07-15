@@ -153,6 +153,18 @@ impl<T: DatabaseStore> MerchantConnectorAccountInterface for kv_router_store::KV
     }
 
     #[instrument(skip_all)]
+    async fn list_without_decrypted_by_merchant_id_profile_id(
+        &self,
+        merchant_id: &common_utils::id_type::MerchantId,
+        profile_id: &common_utils::id_type::ProfileId,
+        get_disabled: bool,
+    ) -> CustomResult<domain::MerchantConnectorAccountsWithoutEncrypted, Self::Error> {
+        self.router_store
+            .list_without_decrypted_by_merchant_id_profile_id(merchant_id, profile_id, get_disabled)
+            .await
+    }
+
+    #[instrument(skip_all)]
     #[cfg(all(feature = "olap", feature = "v2"))]
     async fn list_connector_account_by_profile_id(
         &self,
@@ -595,6 +607,34 @@ impl<T: DatabaseStore> MerchantConnectorAccountInterface for RouterStore<T> {
         let items = storage::MerchantConnectorAccount::find_by_merchant_id(
             &conn,
             merchant_id,
+            get_disabled,
+        )
+        .await
+        .map_err(|error| report!(Self::Error::from(error)))?;
+
+        let output = items
+            .into_iter()
+            .map(domain::MerchantConnectorAccountWithoutEncrypted::try_from)
+            .collect::<Result<Vec<_>, _>>()
+            .change_context(Self::Error::DecryptionError)?;
+
+        Ok(domain::MerchantConnectorAccountsWithoutEncrypted::new(
+            output,
+        ))
+    }
+
+    #[instrument(skip_all)]
+    async fn list_without_decrypted_by_merchant_id_profile_id(
+        &self,
+        merchant_id: &common_utils::id_type::MerchantId,
+        profile_id: &common_utils::id_type::ProfileId,
+        get_disabled: bool,
+    ) -> CustomResult<domain::MerchantConnectorAccountsWithoutEncrypted, Self::Error> {
+        let conn = pg_accounts_connection_read(self).await?;
+        let items = storage::MerchantConnectorAccount::find_by_merchant_id_and_profile_id(
+            &conn,
+            merchant_id,
+            profile_id,
             get_disabled,
         )
         .await
@@ -1407,6 +1447,45 @@ impl MerchantConnectorAccountInterface for MockDb {
                     account.merchant_id == *merchant_id
                 } else {
                     account.merchant_id == *merchant_id && account.disabled == Some(false)
+                }
+            })
+            .cloned()
+            .collect::<Vec<storage::MerchantConnectorAccount>>();
+
+        let output = accounts
+            .into_iter()
+            .map(domain::MerchantConnectorAccountWithoutEncrypted::try_from)
+            .collect::<Result<Vec<_>, _>>()
+            .change_context(StorageError::DecryptionError)?;
+
+        Ok(domain::MerchantConnectorAccountsWithoutEncrypted::new(
+            output,
+        ))
+    }
+
+    async fn list_without_decrypted_by_merchant_id_profile_id(
+        &self,
+        merchant_id: &common_utils::id_type::MerchantId,
+        profile_id: &common_utils::id_type::ProfileId,
+        get_disabled: bool,
+    ) -> CustomResult<domain::MerchantConnectorAccountsWithoutEncrypted, StorageError> {
+        let accounts = self
+            .merchant_connector_accounts
+            .lock()
+            .await
+            .iter()
+            .filter(|account: &&storage::MerchantConnectorAccount| {
+                #[cfg(feature = "v1")]
+                let profile_matches = account.profile_id.as_ref() == Some(profile_id);
+                #[cfg(feature = "v2")]
+                let profile_matches = account.profile_id == *profile_id;
+
+                if get_disabled {
+                    account.merchant_id == *merchant_id && profile_matches
+                } else {
+                    account.merchant_id == *merchant_id
+                        && profile_matches
+                        && account.disabled == Some(false)
                 }
             })
             .cloned()

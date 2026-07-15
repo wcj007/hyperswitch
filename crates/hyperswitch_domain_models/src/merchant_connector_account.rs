@@ -1236,6 +1236,14 @@ common_utils::create_list_wrapper!(
                 .filter(|mca| &mca.profile_id == profile_id && mca.connector_type == connector_type)
                 .collect()
         }
+        pub fn filter_by_connector_type(
+            self,
+            connector_type: common_enums::ConnectorType,
+        ) -> Self {
+            self.into_iter()
+                .filter(|mca| mca.connector_type == connector_type)
+                .collect()
+        }
         pub fn is_merchant_connector_account_id_in_connector_mandate_details(
             &self,
             profile_id: Option<&id_type::ProfileId>,
@@ -1372,6 +1380,16 @@ where
     async fn find_merchant_connector_account_without_encrypted_by_merchant_id_and_disabled_list(
         &self,
         merchant_id: &id_type::MerchantId,
+        get_disabled: bool,
+    ) -> CustomResult<MerchantConnectorAccountsWithoutEncrypted, Self::Error>;
+
+    /// Like [`Self::find_merchant_connector_account_without_encrypted_by_merchant_id_and_disabled_list`],
+    /// but additionally filters by `profile_id` at the database level, avoiding
+    /// the need to fetch all MCAs for the merchant and then filter in memory.
+    async fn list_without_decrypted_by_merchant_id_profile_id(
+        &self,
+        merchant_id: &id_type::MerchantId,
+        profile_id: &id_type::ProfileId,
         get_disabled: bool,
     ) -> CustomResult<MerchantConnectorAccountsWithoutEncrypted, Self::Error>;
 

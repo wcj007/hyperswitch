@@ -3902,15 +3902,16 @@ pub async fn build_merchant_enabled_pms_context(
     let pm_config_mapping = &state.conf.pm_filters;
 
     // --- Load all MCAs and filter by profile + connector type ---
+    let profile_id = business_profile.get_id().clone();
+
     let all_mcas = db
-        .find_merchant_connector_account_without_encrypted_by_merchant_id_and_disabled_list(
+        .list_without_decrypted_by_merchant_id_profile_id(
             platform.get_processor().get_account().get_id(),
+            &profile_id,
             false,
         )
         .await
         .to_not_found_response(errors::ApiErrorResponse::MerchantAccountNotFound)?;
-
-    let profile_id = business_profile.get_id().clone();
 
     let dimensions = dimension_state::Dimensions::new()
         .with_processor_merchant_id(platform.get_processor().get_processor_merchant_id())
@@ -3919,7 +3920,7 @@ pub async fn build_merchant_enabled_pms_context(
 
     let filtered_mcas = all_mcas
         .clone()
-        .filter_based_on_profile_and_connector_type(&profile_id, ConnectorType::PaymentProcessor);
+        .filter_by_connector_type(ConnectorType::PaymentProcessor);
 
     logger::debug!(mca_before_filtering=?filtered_mcas);
 
@@ -5700,21 +5701,26 @@ pub async fn list_customer_payment_method(
         .and_then(|business_profile| business_profile.is_connector_agnostic_mit_enabled)
         .unwrap_or(false);
 
-    let merchant_connector_accounts = state
-        .store
-        .find_merchant_connector_account_without_encrypted_by_merchant_id_and_disabled_list(
-            platform.get_processor().get_account().get_id(),
-            true,
-        )
-        .await
-        .change_context(errors::ApiErrorResponse::MerchantConnectorAccountNotFound {
-            id: platform
-                .get_processor()
-                .get_account()
-                .get_id()
-                .get_string_repr()
-                .to_owned(),
-        })?;
+    let merchant_connector_accounts = if let Some(ref pid) = profile_id {
+        state
+            .store
+            .list_without_decrypted_by_merchant_id_profile_id(
+                platform.get_processor().get_account().get_id(),
+                pid,
+                true,
+            )
+            .await
+            .change_context(errors::ApiErrorResponse::MerchantConnectorAccountNotFound {
+                id: platform
+                    .get_processor()
+                    .get_account()
+                    .get_id()
+                    .get_string_repr()
+                    .to_owned(),
+            })?
+    } else {
+        domain::MerchantConnectorAccountsWithoutEncrypted::new(vec![])
+    };
 
     for pm in resp.into_iter() {
         let parent_payment_method_token = generate_id(consts::ID_LENGTH, "token");

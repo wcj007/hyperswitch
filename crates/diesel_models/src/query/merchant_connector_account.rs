@@ -170,6 +170,43 @@ impl MerchantConnectorAccount {
         )
         .await
     }
+
+    pub async fn find_by_merchant_id_and_profile_id(
+        conn: &PgPooledConn,
+        merchant_id: &common_utils::id_type::MerchantId,
+        profile_id: &common_utils::id_type::ProfileId,
+        get_disabled: bool,
+    ) -> StorageResult<Vec<Self>> {
+        if get_disabled {
+            generics::generic_filter::<<Self as HasTable>::Table, _, _, _>(
+                conn,
+                dsl::merchant_id
+                    .eq(merchant_id.to_owned())
+                    .and(dsl::profile_id.eq(profile_id.to_owned())),
+                None,
+                None,
+                Some(dsl::created_at.asc()),
+            )
+            .await
+        } else {
+            generics::generic_filter::<
+                <Self as HasTable>::Table,
+                _,
+                <<Self as HasTable>::Table as Table>::PrimaryKey,
+                _,
+            >(
+                conn,
+                dsl::merchant_id
+                    .eq(merchant_id.to_owned())
+                    .and(dsl::profile_id.eq(profile_id.to_owned()))
+                    .and(dsl::disabled.eq(false)),
+                None,
+                None,
+                None,
+            )
+            .await
+        }
+    }
 }
 
 #[cfg(feature = "v2")]
@@ -258,6 +295,43 @@ impl MerchantConnectorAccount {
             Some(dsl::created_at.asc()),
         )
         .await
+    }
+
+    pub async fn find_by_merchant_id_and_profile_id(
+        conn: &PgPooledConn,
+        merchant_id: &common_utils::id_type::MerchantId,
+        profile_id: &common_utils::id_type::ProfileId,
+        get_disabled: bool,
+    ) -> StorageResult<Vec<Self>> {
+        if get_disabled {
+            generics::generic_filter::<<Self as HasTable>::Table, _, _, _>(
+                conn,
+                dsl::merchant_id
+                    .eq(merchant_id.to_owned())
+                    .and(dsl::profile_id.eq(profile_id.to_owned())),
+                None,
+                None,
+                Some(dsl::created_at.asc()),
+            )
+            .await
+        } else {
+            generics::generic_filter::<
+                <Self as HasTable>::Table,
+                _,
+                <<Self as HasTable>::Table as Table>::PrimaryKey,
+                _,
+            >(
+                conn,
+                dsl::merchant_id
+                    .eq(merchant_id.to_owned())
+                    .and(dsl::profile_id.eq(profile_id.to_owned()))
+                    .and(dsl::disabled.eq(false)),
+                None,
+                None,
+                None,
+            )
+            .await
+        }
     }
 
     pub async fn list_enabled_by_profile_id(

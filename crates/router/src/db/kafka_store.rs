@@ -1562,6 +1562,17 @@ impl MerchantConnectorAccountInterface for KafkaStore {
             .await
     }
 
+    async fn list_without_decrypted_by_merchant_id_profile_id(
+        &self,
+        merchant_id: &id_type::MerchantId,
+        profile_id: &id_type::ProfileId,
+        get_disabled: bool,
+    ) -> CustomResult<domain::MerchantConnectorAccountsWithoutEncrypted, errors::StorageError> {
+        self.diesel_store
+            .list_without_decrypted_by_merchant_id_profile_id(merchant_id, profile_id, get_disabled)
+            .await
+    }
+
     #[cfg(all(feature = "olap", feature = "v2"))]
     async fn list_connector_account_by_profile_id(
         &self,

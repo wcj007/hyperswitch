@@ -153,17 +153,15 @@ pub async fn get_profile_superposition_sdk_config(
         })?;
 
     let all_mcas = db
-        .find_merchant_connector_account_without_encrypted_by_merchant_id_and_disabled_list(
+        .list_without_decrypted_by_merchant_id_profile_id(
             platform.get_processor().get_account().get_id(),
+            &profile_id_typed,
             false,
         )
         .await
         .to_not_found_response(errors::ApiErrorResponse::MerchantAccountNotFound)?;
 
-    let filtered_mcas: Vec<_> = all_mcas
-        .into_iter()
-        .filter(|mca| mca.profile_id == profile_id_typed)
-        .collect();
+    let filtered_mcas: Vec<_> = all_mcas.into_iter().collect();
 
     let mut payment_experiences_consolidated_hm: std::collections::HashMap<
         api_enums::PaymentMethod,

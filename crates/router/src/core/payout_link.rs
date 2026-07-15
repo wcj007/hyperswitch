@@ -337,17 +337,15 @@ pub async fn filter_payout_methods(
     let db = &*state.store;
     //Fetch all merchant connector accounts
     let all_mcas = db
-        .find_merchant_connector_account_without_encrypted_by_merchant_id_and_disabled_list(
+        .list_without_decrypted_by_merchant_id_profile_id(
             platform.get_processor().get_account().get_id(),
+            &payout.profile_id,
             false,
         )
         .await
         .to_not_found_response(errors::ApiErrorResponse::MerchantAccountNotFound)?;
-    // Filter MCAs based on profile_id and connector_type
-    let filtered_mcas = all_mcas.filter_based_on_profile_and_connector_type(
-        &payout.profile_id,
-        common_enums::ConnectorType::PayoutProcessor,
-    );
+    let filtered_mcas =
+        all_mcas.filter_by_connector_type(common_enums::ConnectorType::PayoutProcessor);
 
     let mut response: Vec<link_utils::EnabledPaymentMethod> = vec![];
     let mut payment_method_list_hm: HashMap<
